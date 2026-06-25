@@ -1,0 +1,81 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Sort Three Numbers</title>
+    <style>
+        fieldset{
+            background-color: rgb(209, 209, 209);
+            width: 600px;
+            margin: 150px;
+
+        }
+        
+    </style>
+</head>
+<body>
+    <fieldset>
+
+<h2>Input Section</h2>
+<p>Enter the number in each of the boxes below and then click one of the buttons to either sort
+    numbers into ascending order or descending order. The sorted numbers will be placed in the output section.
+</p>
+A<br>
+<input type="number" id="num1">
+
+B
+<input type="number" id="num2">
+
+C
+<input type="number" id="num3"><br><br>
+
+<button onclick="sortAscending()">Sort in Ascending Order</button>
+<button onclick="sortDescending()">Sort in Descending Order</button>
+<hr>
+<h3>Output Section</h3>
+<p>Once you click on one of the buttons, the boxes A,B and C will be sorted accordingly.The sorted numbers will then be placed in this boxes.</p>
+
+<input type="text" id="out1" >
+<input type="text" id="out2" >
+<input type="text" id="out3" >
+
+<script>
+
+function sortAscending() {
+
+    let numbers = [
+        Number(document.getElementById("num1").value),
+        Number(document.getElementById("num2").value),
+        Number(document.getElementById("num3").value)
+    ];
+
+    numbers.sort(function(a, b){
+        return a - b;
+    });
+
+    document.getElementById("out1").value = numbers[0];
+    document.getElementById("out2").value = numbers[1];
+    document.getElementById("out3").value = numbers[2];
+}
+
+function sortDescending() {
+
+    let numbers = [
+        Number(document.getElementById("num1").value),
+        Number(document.getElementById("num2").value),
+        Number(document.getElementById("num3").value)
+    ];
+
+    numbers.sort(function(a, b){
+        return b - a;
+    });
+
+    document.getElementById("out1").value = numbers[0];
+    document.getElementById("out2").value = numbers[1];
+    document.getElementById("out3").value = numbers[2];
+}
+
+
+       </script>
+    </fieldset>
+   </body>
+</html>

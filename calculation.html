@@ -1,0 +1,43 @@
+<!DOCTYPE html>
+<html>
+    <head>
+        <title>Calculation</title>
+
+    </head>
+    <body>
+        <p>Multiplication and Division Calculator</p>
+        <p>1st Number: 
+            <input type="number" id="number1">
+        </p>
+        <p>2nd Number:
+            <input type="number" id="number2">
+        </p>
+       <p> <button onclick="multiply()"> Multiply</button>
+            <button onclick="divide()" >Divide</button>
+       </p>
+       <h3 id="result"></h3>
+       
+       <script>
+        function multiply(){
+            let number1= Number(document.getElementById("number1").value);
+            let number2= Number(document.getElementById("number2").value);
+            
+            let answer=number1*number2;
+            document.getElementById("result") .innerHTML="The result Is:" +answer;   
+        }
+        function divide(){
+            let number1=Number(document.getElementById("number1").value);
+            let number2=Number(document.getElementById("number2").value);
+             if (number2==0){
+                document.getElementById("result").innerHTML="Cannot divide by zero";
+             }  else {
+                let answer = number1 / number2;
+
+                document.getElementById("result").innerHTML =
+                    "The result Is: " + answer;
+
+             }
+        }
+       </script>
+    </body>
+</html>

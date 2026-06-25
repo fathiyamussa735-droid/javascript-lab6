@@ -1,0 +1,49 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Circle Constructor</title>
+</head>
+<body>
+
+    <h2>Circle Calculator</h2>
+
+    <label>Enter Radius:</label>
+    <input type="number" id="radius"><br><br>
+
+    <button onclick="calculateCircle()">Calculate</button>
+
+    <h3 id="area"></h3>
+    <h3 id="perimeter"></h3>
+
+    <script>
+        
+        function Circle(radius) {
+            this.radius = radius;
+
+            this.getArea = function () {
+                return Math.PI * this.radius * this.radius;
+            };
+
+            this.getPerimeter = function () {
+                return 2 * Math.PI * this.radius;
+            };
+        }
+
+        function calculateCircle() {
+            let radius = Number(document.getElementById("radius").value);
+
+            if (radius <= 0) {
+                alert("Please enter a valid radius.");
+                return;
+            }
+
+            let circle = new Circle(radius);
+
+            document.getElementById("area").innerHTML = "Area = " + circle.getArea();
+
+            document.getElementById("perimeter").innerHTML ="Perimeter = " + circle.getPerimeter();
+        }
+    </script>
+
+</body>
+</html>
